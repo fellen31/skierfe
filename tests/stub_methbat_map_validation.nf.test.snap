@@ -308,7 +308,7 @@
                     "whatshap": 2.8
                 },
                 "Workflow": {
-                    "genomic-medicine-sweden/nallo": "v0.13.0"
+                    "genomic-medicine-sweden/nallo": "v0.14.0dev"
                 },
                 "YAK_COUNT": {
                     "yak": "0.1-r69-dirty"
