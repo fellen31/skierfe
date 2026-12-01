@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - [#1359](https://github.com/genomic-medicine-sweden/nallo/pull/1359) - Updated version to 0.14.0dev
+- [#1333](https://github.com/genomic-medicine-sweden/nallo/pull/1333) - Updated bcftools/view and adapted local subworkflows to `bcftools/view` index output and migrated phasing GTF compression to `htslib/bgziptabix`, preserving TBI indexes and output names.
 
 ### Removed
 
