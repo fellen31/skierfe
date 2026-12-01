@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - [#1359](https://github.com/genomic-medicine-sweden/nallo/pull/1359) - Updated version to 0.14.0dev
 - [#1333](https://github.com/genomic-medicine-sweden/nallo/pull/1333) - Updated bcftools/view and adapted local subworkflows to `bcftools/view` index output and migrated phasing GTF compression to `htslib/bgziptabix`, preserving TBI indexes and output names.
+- [#1310](https://github.com/genomic-medicine-sweden/nallo/pull/1310) - Update bcftools modules, adapt to unified index outputs and remove the obsolete concat version-pin patch
 - [#1341](https://github.com/genomic-medicine-sweden/nallo/pull/1341) - Updated commit hash for test dataset paths to include qs and qe tags in test BAM files
 
 ### Removed
