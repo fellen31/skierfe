@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - [#1361](https://github.com/genomic-medicine-sweden/nallo/pull/1361) - Added branching and release management guidelines to the contribution guidelines
+- [#1329](https://github.com/genomic-medicine-sweden/nallo/pull/1329) - Added haplotype comparison (HP1 vs HP2) over `--methylation_regions` with nf-core `modkit/dmr` for modkit methylation calling, run as part of methylation annotation
 
 ### Changed
 
@@ -16,6 +17,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#1310](https://github.com/genomic-medicine-sweden/nallo/pull/1310) - Update bcftools modules, adapt to unified index outputs and remove the obsolete concat version-pin patch
 - [#1341](https://github.com/genomic-medicine-sweden/nallo/pull/1341) - Updated commit hash for test dataset paths to include qs and qe tags in test BAM files
 - [#1361](https://github.com/genomic-medicine-sweden/nallo/pull/1361) - Updated the branch protection workflow to allow PRs to `main` from `release/*` branches, and added `.github/workflows/branch.yml` to `files_unchanged` in `.nf-core.yml` to ignore it during linting
+- [#1329](https://github.com/genomic-medicine-sweden/nallo/pull/1329) - Renamed `--methbat_regions` to `--methylation_regions`, used by both methbat and modkit
+- [#1329](https://github.com/genomic-medicine-sweden/nallo/pull/1329) - Changed `--skip_methylation_annotation` to default to `false` whenever a methylation caller runs (previously only methbat); methylation annotation now requires phasing and `--methylation_regions`
 
 ### Removed
 
@@ -23,15 +26,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Parameters
 
-| Old parameter | New parameter |
-| ------------- | ------------- |
-|               |               |
+| Old parameter       | New parameter           |
+| ------------------- | ----------------------- |
+| `--methbat_regions` | `--methylation_regions` |
 
 ### Module updates
 
-| Tool | Old version | New version |
-| ---- | ----------- | ----------- |
-|      |             |             |
+| Tool       | Old version | New version |
+| ---------- | ----------- | ----------- |
+| modkit/dmr |             | 0.6.4       |
 
 ## 0.13.0 - [2026-11-24]
 

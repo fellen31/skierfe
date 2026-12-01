@@ -1,7 +1,7 @@
 {
     "samplesheet_ont_bam | bam entry_point | ONT singleton": {
         "content": [
-            154,
+            156,
             {
                 "BCFTOOLS_CONCAT": {
                     "bcftools": 1.25
@@ -102,10 +102,13 @@
                 "GATK4_DENOISEREADCOUNTS": {
                     "gatk4": "4.7.0.0"
                 },
-                "GAWK": {
+                "GAWK_DMR_REGIONS": {
                     "gawk": "5.3.1"
                 },
                 "GAWK_EXTRACT_REGIONS": {
+                    "gawk": "5.3.1"
+                },
+                "GAWK_PILEUP_REGIONS": {
                     "gawk": "5.3.1"
                 },
                 "GENMOD_ANNOTATE": {
@@ -134,6 +137,9 @@
                     "minimap2": "2.30-r1287"
                 },
                 "MODKIT_BEDMETHYLTOBIGWIG": {
+                    "modkit": "0.6.4"
+                },
+                "MODKIT_DMR": {
                     "modkit": "0.6.4"
                 },
                 "MODKIT_PILEUP": {
@@ -308,6 +314,10 @@
                 "methylation/pileup/hg002/hg002_modkit_pileup_hp1_indexed.bed.gz.tbi",
                 "methylation/pileup/hg002/hg002_modkit_pileup_hp2_indexed.bed.gz",
                 "methylation/pileup/hg002/hg002_modkit_pileup_hp2_indexed.bed.gz.tbi",
+                "methylation/profile",
+                "methylation/profile/sample",
+                "methylation/profile/sample/hg002",
+                "methylation/profile/sample/hg002/hg002_modkit_dmr_hp1_vs_hp2.bed",
                 "multiqc",
                 "multiqc/multiqc_data",
                 "multiqc/multiqc_data/bcftools-stats-subtypes.txt",
@@ -661,7 +671,7 @@
                 ]
             ],
             [
-
+                
             ],
             [
                 [
@@ -702,13 +712,13 @@
                 ]
             ],
             [
-
+                
             ]
         ],
-        "timestamp": "2026-11-17T14:54:05.187794326",
+        "timestamp": "2026-12-01T13:33:06.384233962",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.4"
+            "nextflow": "26.10.3"
         }
     }
 }

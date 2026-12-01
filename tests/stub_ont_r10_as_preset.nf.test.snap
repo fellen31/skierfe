@@ -1,7 +1,7 @@
 {
     "ONT_R10_AS preset with target_regions filters reads to regions before cramino QC and applies correct preset defaults": {
         "content": [
-            196,
+            197,
             {
                 "BCFTOOLS_CONCAT": {
                     "bcftools": 1.25
@@ -63,10 +63,13 @@
                 "FASTQC": {
                     "fastqc": "0.13.0"
                 },
-                "GAWK": {
+                "GAWK_DMR_REGIONS": {
                     "gawk": "5.3.1"
                 },
                 "GAWK_EXTRACT_REGIONS": {
+                    "gawk": "5.3.1"
+                },
+                "GAWK_PILEUP_REGIONS": {
                     "gawk": "5.3.1"
                 },
                 "GLNEXUS": {
@@ -467,10 +470,10 @@
                 "visualization_tracks/HG002_ONT_C/HG002_ONT_C_hificnv.maf.bw"
             ]
         ],
-        "timestamp": "2026-12-01T10:03:52.27692942",
+        "timestamp": "2026-12-01T13:35:58.476153968",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.4"
+            "nextflow": "26.10.3"
         }
     }
 }

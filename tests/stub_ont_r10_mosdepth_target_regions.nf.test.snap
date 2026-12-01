@@ -1,7 +1,7 @@
 {
     "ONT_R10 preset with target_regions uses mosdepth region distribution for MultiQC": {
         "content": [
-            117,
+            118,
             {
                 "BCFTOOLS_CONCAT": {
                     "bcftools": 1.25
@@ -48,10 +48,13 @@
                 "FASTQC": {
                     "fastqc": "0.13.0"
                 },
-                "GAWK": {
+                "GAWK_DMR_REGIONS": {
                     "gawk": "5.3.1"
                 },
                 "GAWK_EXTRACT_REGIONS": {
+                    "gawk": "5.3.1"
+                },
+                "GAWK_PILEUP_REGIONS": {
                     "gawk": "5.3.1"
                 },
                 "GLNEXUS": {
@@ -295,10 +298,10 @@
                 "snvs/sample/HG002_ONT_C/HG002_ONT_C_deepvariant_snvs.vcf.gz.tbi"
             ]
         ],
-        "timestamp": "2026-11-17T15:06:25.10738769",
+        "timestamp": "2026-12-01T13:38:11.014205808",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.4"
+            "nextflow": "26.10.3"
         }
     }
 }

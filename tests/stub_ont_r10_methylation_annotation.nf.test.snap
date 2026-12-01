@@ -1,7 +1,7 @@
 {
     "ONT_R10 preset with default methylation annotation settings": {
         "content": [
-            127,
+            128,
             {
                 "BCFTOOLS_CONCAT": {
                     "bcftools": 1.25
@@ -51,10 +51,13 @@
                 "FASTQC": {
                     "fastqc": "0.13.0"
                 },
-                "GAWK": {
+                "GAWK_DMR_REGIONS": {
                     "gawk": "5.3.1"
                 },
                 "GAWK_EXTRACT_REGIONS": {
+                    "gawk": "5.3.1"
+                },
+                "GAWK_PILEUP_REGIONS": {
                     "gawk": "5.3.1"
                 },
                 "GLNEXUS": {
@@ -131,10 +134,10 @@
                 }
             }
         ],
-        "timestamp": "2026-11-17T15:05:48.108249955",
+        "timestamp": "2026-12-01T13:36:58.203115456",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.4"
+            "nextflow": "26.10.3"
         }
     }
 }

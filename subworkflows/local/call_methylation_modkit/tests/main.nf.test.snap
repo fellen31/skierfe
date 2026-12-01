@@ -71,6 +71,9 @@
                         "HG002_modkit_pileup_hp2.bw:md5,d076b83debcf3063024ed13ddb89e87d"
                     ]
                 ],
+                "3": [
+                    
+                ],
                 "bed": [
                     [
                         {
@@ -117,6 +120,9 @@
                         "HG002_modkit_pileup_hp2.bw:md5,d076b83debcf3063024ed13ddb89e87d"
                     ]
                 ],
+                "dmr": [
+                    
+                ],
                 "tbi": [
                     [
                         {
@@ -142,10 +148,10 @@
                 ]
             }
         ],
-        "timestamp": "2026-11-17T13:30:47.51704964",
+        "timestamp": "2026-12-01T13:27:09.782276544",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.4"
+            "nextflow": "26.10.3"
         }
     },
     "1 sample - bed unphased - stub": {
@@ -172,6 +178,9 @@
                 "2": [
                     
                 ],
+                "3": [
+                    
+                ],
                 "bed": [
                     [
                         {
@@ -182,6 +191,9 @@
                     ]
                 ],
                 "bigwig": [
+                    
+                ],
+                "dmr": [
                     
                 ],
                 "tbi": [
@@ -195,10 +207,10 @@
                 ]
             }
         ],
-        "timestamp": "2026-11-17T13:32:34.026345222",
+        "timestamp": "2026-12-01T13:28:25.673263681",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.4"
+            "nextflow": "26.10.3"
         }
     },
     "1 sample - [] unphased - stub": {
@@ -225,6 +237,9 @@
                 "2": [
                     
                 ],
+                "3": [
+                    
+                ],
                 "bed": [
                     [
                         {
@@ -235,6 +250,9 @@
                     ]
                 ],
                 "bigwig": [
+                    
+                ],
+                "dmr": [
                     
                 ],
                 "tbi": [
@@ -248,10 +266,10 @@
                 ]
             }
         ],
-        "timestamp": "2026-11-17T13:32:20.941105526",
+        "timestamp": "2026-12-01T13:28:15.073870057",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.4"
+            "nextflow": "26.10.3"
         }
     },
     "1 sample - [] phased - stub": {
@@ -278,6 +296,9 @@
                 "2": [
                     
                 ],
+                "3": [
+                    
+                ],
                 "bed": [
                     [
                         {
@@ -288,6 +309,9 @@
                     ]
                 ],
                 "bigwig": [
+                    
+                ],
+                "dmr": [
                     
                 ],
                 "tbi": [
@@ -301,10 +325,90 @@
                 ]
             }
         ],
-        "timestamp": "2026-11-17T13:31:47.924203449",
+        "timestamp": "2026-12-01T13:27:53.962072087",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.4"
+            "nextflow": "26.10.3"
+        }
+    },
+    "1 sample - [] phased - methylation_regions": {
+        "content": [
+            [
+                [
+                    {
+                        "id": "HG002",
+                        "family_id": "FAM"
+                    },
+                    "HG002_modkit_dmr_hp1_vs_hp2.bed",
+                    [
+                        "chr16\t172876\t173710\tchr16:172876-173710"
+                    ]
+                ]
+            ]
+        ],
+        "timestamp": "2026-12-01T13:28:41.56523649",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.3"
+        }
+    },
+    "1 sample - [] phased - methylation_regions - stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "HG002",
+                            "family_id": "FAM"
+                        },
+                        "HG002_modkit_pileup_indexed.bed.gz:md5,68b329da9893e34099c7d8ad5cb9c940"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "HG002",
+                            "family_id": "FAM"
+                        },
+                        "HG002_modkit_pileup_indexed.bed.gz.tbi:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "2": [
+                    
+                ],
+                "3": [
+                    
+                ],
+                "bed": [
+                    [
+                        {
+                            "id": "HG002",
+                            "family_id": "FAM"
+                        },
+                        "HG002_modkit_pileup_indexed.bed.gz:md5,68b329da9893e34099c7d8ad5cb9c940"
+                    ]
+                ],
+                "bigwig": [
+                    
+                ],
+                "dmr": [
+                    
+                ],
+                "tbi": [
+                    [
+                        {
+                            "id": "HG002",
+                            "family_id": "FAM"
+                        },
+                        "HG002_modkit_pileup_indexed.bed.gz.tbi:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-01T13:28:51.833804866",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.3"
         }
     },
     "1 sample - [] unphased": {
@@ -337,6 +441,9 @@
                         "HG002_modkit_pileup.bw:md5,0afad3b3eee0c8d4e402e13b5871cf9c"
                     ]
                 ],
+                "3": [
+                    
+                ],
                 "bed": [
                     [
                         {
@@ -355,6 +462,9 @@
                         "HG002_modkit_pileup.bw:md5,0afad3b3eee0c8d4e402e13b5871cf9c"
                     ]
                 ],
+                "dmr": [
+                    
+                ],
                 "tbi": [
                     [
                         {
@@ -366,10 +476,10 @@
                 ]
             }
         ],
-        "timestamp": "2026-11-17T13:31:02.960202875",
+        "timestamp": "2026-12-01T13:27:20.803193868",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.4"
+            "nextflow": "26.10.3"
         }
     },
     "1 sample - bed phased": {
@@ -430,6 +540,9 @@
                         "HG002_modkit_pileup_combined.bw:md5,4a497de45d4fbe04c3555a6b7cc40438"
                     ]
                 ],
+                "3": [
+                    
+                ],
                 "bed": [
                     [
                         {
@@ -462,6 +575,9 @@
                         "HG002_modkit_pileup_combined.bw:md5,4a497de45d4fbe04c3555a6b7cc40438"
                     ]
                 ],
+                "dmr": [
+                    
+                ],
                 "tbi": [
                     [
                         {
@@ -487,10 +603,10 @@
                 ]
             }
         ],
-        "timestamp": "2026-11-17T13:31:19.916843693",
+        "timestamp": "2026-12-01T13:27:32.655112416",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.4"
+            "nextflow": "26.10.3"
         }
     },
     "1 sample - bed phased - stub": {
@@ -517,6 +633,9 @@
                 "2": [
                     
                 ],
+                "3": [
+                    
+                ],
                 "bed": [
                     [
                         {
@@ -527,6 +646,9 @@
                     ]
                 ],
                 "bigwig": [
+                    
+                ],
+                "dmr": [
                     
                 ],
                 "tbi": [
@@ -540,10 +662,10 @@
                 ]
             }
         ],
-        "timestamp": "2026-11-17T13:32:03.901918988",
+        "timestamp": "2026-12-01T13:28:04.499232769",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.4"
+            "nextflow": "26.10.3"
         }
     },
     "1 sample - bed unphased": {
@@ -576,6 +698,9 @@
                         "HG002_modkit_pileup.bw:md5,4a497de45d4fbe04c3555a6b7cc40438"
                     ]
                 ],
+                "3": [
+                    
+                ],
                 "bed": [
                     [
                         {
@@ -594,6 +719,9 @@
                         "HG002_modkit_pileup.bw:md5,4a497de45d4fbe04c3555a6b7cc40438"
                     ]
                 ],
+                "dmr": [
+                    
+                ],
                 "tbi": [
                     [
                         {
@@ -605,10 +733,10 @@
                 ]
             }
         ],
-        "timestamp": "2026-11-17T13:31:34.700726884",
+        "timestamp": "2026-12-01T13:27:43.759082155",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.4"
+            "nextflow": "26.10.3"
         }
     }
 }

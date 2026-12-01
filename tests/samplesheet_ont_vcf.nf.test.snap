@@ -72,10 +72,10 @@
                 "GATK4_DENOISEREADCOUNTS": {
                     "gatk4": "4.7.0.0"
                 },
-                "GAWK": {
+                "GAWK_EXTRACT_REGIONS": {
                     "gawk": "5.3.1"
                 },
-                "GAWK_EXTRACT_REGIONS": {
+                "GAWK_PILEUP_REGIONS": {
                     "gawk": "5.3.1"
                 },
                 "GENMOD_ANNOTATE": {
@@ -558,7 +558,7 @@
                 ]
             ],
             [
-
+                
             ],
             [
                 [
@@ -587,13 +587,13 @@
                 ]
             ],
             [
-
+                
             ]
         ],
-        "timestamp": "2026-11-17T14:55:36.955521673",
+        "timestamp": "2026-12-01T13:34:34.658402489",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.4"
+            "nextflow": "26.10.3"
         }
     }
 }
