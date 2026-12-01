@@ -4,6 +4,7 @@ title: |
 sections:
   - introduction
   - general
+  - file: docs/contributing/branching_and_release_management.md
   - file: docs/contributing/adding_new_tools.md
   - coding_conventions
   - file: docs/contributing/publishing.md
