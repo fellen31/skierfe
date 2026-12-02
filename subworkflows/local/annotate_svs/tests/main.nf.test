@@ -91,7 +91,7 @@ nextflow_workflow {
 
         when {
             params {
-                extra_vep_options_sv = '--appris --biotype --buffer_size 100 --canonical --ccds --domains --exclude_predicted --force_overwrite --hgvs --no_progress --numbers --protein --regulatory --symbol --tsl --uniprot --no_stats'
+                extra_vep_options_sv = '--appris --biotype --canonical --ccds --domains --exclude_predicted --force_overwrite --hgvs --no_progress --numbers --protein --regulatory --symbol --tsl --uniprot --no_stats'
             }
             workflow {
                 """
@@ -125,13 +125,14 @@ nextflow_workflow {
 
     }
 
-    test("severus, fasta, svdb, vep_cache, '116', vep_plugin_files -stub with extra_vep_options_sv") {
+    test("severus, fasta, svdb, vep_cache, '116', vep_plugin_files -stub with vep_buffer_size_sv") {
 
         options "-stub"
 
         when {
             params {
-                extra_vep_options_sv = '--buffer_size 50'
+                vep_buffer_size_sv = 50
+                extra_vep_options_sv = ''
             }
             workflow {
                 """

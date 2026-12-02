@@ -1,4 +1,55 @@
 {
+    "severus, fasta, svdb, vep_cache, '116', vep_plugin_files -stub with vep_buffer_size_sv": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "test",
+                            "single_end": false,
+                            "project": "project"
+                        },
+                        "test.vcf.gz:md5,68b329da9893e34099c7d8ad5cb9c940"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "test",
+                            "single_end": false,
+                            "project": "project"
+                        },
+                        "test.vcf.gz.tbi:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "tbi": [
+                    [
+                        {
+                            "id": "test",
+                            "single_end": false,
+                            "project": "project"
+                        },
+                        "test.vcf.gz.tbi:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "vcf": [
+                    [
+                        {
+                            "id": "test",
+                            "single_end": false,
+                            "project": "project"
+                        },
+                        "test.vcf.gz:md5,68b329da9893e34099c7d8ad5cb9c940"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-02T12:20:07.992452262",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.4"
+        }
+    },
     "severus, fasta, svdb, vep_cache, '116', vep_plugin_files -stub": {
         "content": [
             {
@@ -48,57 +99,6 @@
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.4"
-        }
-    },
-    "severus, fasta, svdb, vep_cache, '116', vep_plugin_files -stub with extra_vep_options_sv": {
-        "content": [
-            {
-                "0": [
-                    [
-                        {
-                            "id": "test",
-                            "single_end": false,
-                            "project": "project"
-                        },
-                        "test.vcf.gz:md5,68b329da9893e34099c7d8ad5cb9c940"
-                    ]
-                ],
-                "1": [
-                    [
-                        {
-                            "id": "test",
-                            "single_end": false,
-                            "project": "project"
-                        },
-                        "test.vcf.gz.tbi:md5,d41d8cd98f00b204e9800998ecf8427e"
-                    ]
-                ],
-                "tbi": [
-                    [
-                        {
-                            "id": "test",
-                            "single_end": false,
-                            "project": "project"
-                        },
-                        "test.vcf.gz.tbi:md5,d41d8cd98f00b204e9800998ecf8427e"
-                    ]
-                ],
-                "vcf": [
-                    [
-                        {
-                            "id": "test",
-                            "single_end": false,
-                            "project": "project"
-                        },
-                        "test.vcf.gz:md5,68b329da9893e34099c7d8ad5cb9c940"
-                    ]
-                ]
-            }
-        ],
-        "timestamp": "2026-08-13T15:35:34.822607267",
-        "meta": {
-            "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
         }
     },
     "severus, fasta, svdb, vep_cache, '116', vep_plugin_files, with extra_vep_options_sv": {
