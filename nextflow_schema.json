@@ -1240,6 +1240,11 @@
                     "default": "bam",
                     "description": "Output format for TRGT spanning repeats. Supported arguments are BAM or CRAM.",
                     "enum": ["bam", "cram"]
+                },
+                "splitubam_compression_level": {
+                    "type": "integer",
+                    "default": 6,
+                    "description": "Compression level for splitubam output."
                 }
             },
             "required": ["preset"]

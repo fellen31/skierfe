@@ -244,3 +244,4 @@ Workflow options specific to genomic-medicine-sweden/nallo
 | `skip_kivvi` | Whether to skip running Kivvi. | `boolean` | False |  |  |
 | `paraphase_config` | Configuration file for Paraphase. | `string` | None |  |  |
 | `trgt_spanning_repeats_output_format` | Output format for TRGT spanning repeats. Supported arguments are BAM or CRAM. (accepted: `bam`\|`cram`) | `string` | bam |  |  |
+| `splitubam_compression_level`| Set the `--compression` for splitubam | int | 6 | | |
