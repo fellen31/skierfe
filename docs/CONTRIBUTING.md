@@ -223,7 +223,14 @@ To make the `genomic-medicine-sweden/nallo` code and processing logic more under
 
 - **Use subworkflows** — Don't add logic to `workflows/nallo.nf` that is specific to a subworkflow. Create new subworkflows as needed under `subworkflows/` and import them into `workflows/nallo.nf`.
 - **Reuse over duplication** — Follow the DRY (Don't Repeat Yourself) principle.
-- **nf-core modules take precedence** — Always prefer a module from nf-core or genomic-medicine-sweden over writing a local one. Only add to modules/local/ as a last resort when the use case is too pipeline-specific.
+- **nf-core modules take precedence** — Prioritise long-term stability and maintainability when choosing modules. In order of preference:
+
+1. A module from [nf-core/modules](https://github.com/nf-core/modules).
+2. A module from [genomic-medicine-sweden/nf-core-modules](https://github.com/genomic-medicine-sweden/nf-core-modules).
+3. A local module in `modules/local/`, only as a last resort.
+
+Weigh maintainability when solving small tasks. A short command using an existing nf-core module (e.g. `gawk`) is often preferable to a custom script in a local module. If more complex logic is needed, putting the script in its own versioned repository, publishing it as a package (e.g. on PyPI/Bioconda), and adding an nf-core module for it is preferable, rather than shipping it in `bin/` or `modules/local/`. This also simplifies IVDR compliance, where every tool in the pipeline is treated as a separate SOUP (Software of Unknown Provenance) with its own version, release history, and documentation.
+
 - **Use and share subworkflows with the GMS community** — subworkflows from [genomic-medicine-sweden/nf-core-modules](https://github.com/genomic-medicine-sweden/nf-core-modules) are intended for use across pipelines within the Genomic Medicine Sweden group. Prefer using and contributing to these rather than writing pipeline-specific code in `subworkflows/local/`. If you think a subworkflow could be useful for other pipelines, consider adding it there instead of `subworkflows/local/`.
 
 ### Adding a new step
