@@ -22,10 +22,14 @@ vars:
     hook. It automatically updates parameter documentation whenever your commit
     includes changes to `nextflow_schema.json`.
   reuse_note: "Follow the DRY (Don't Repeat Yourself) principle."
-  modules_note: >-
-    Always prefer a module from nf-core or genomic-medicine-sweden over writing
-    a local one. Only add to modules/local/ as a last resort when the use case
-    is too pipeline-specific.
+  modules_note: |
+    Prioritise long-term stability and maintainability when choosing modules. In order of preference:
+
+    1. A module from [nf-core/modules](https://github.com/nf-core/modules).
+    2. A module from [genomic-medicine-sweden/nf-core-modules](https://github.com/genomic-medicine-sweden/nf-core-modules).
+    3. A local module in `modules/local/`, only as a last resort.
+
+    For simple data manipulation, an existing nf-core module (e.g. `gawk`) is usually preferable to a custom script in a local module. However, a long or hard-to-read command is also a maintenance burden, so weigh the complexity of the command against the cost of maintaining a local module. If more complex logic is needed, putting the script in its own versioned repository, publishing it as a package (e.g. on PyPI/Bioconda), and adding an nf-core module for it is preferable, rather than shipping it in `bin/` or `modules/local/`. This also simplifies IVDR compliance, where every tool in the pipeline is treated as a separate SOUP (Software of Unknown Provenance) with its own version, release history, and documentation.
 
   nf_test_examples: |
     You can also run `nf-test test <path>` for a single given test,
