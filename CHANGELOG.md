@@ -22,6 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#1329](https://github.com/genomic-medicine-sweden/nallo/pull/1329) - Renamed `--methbat_regions` to `--methylation_regions`, used by both methbat and modkit
 - [#1329](https://github.com/genomic-medicine-sweden/nallo/pull/1329) - Changed `--skip_methylation_annotation` to default to `false` whenever a methylation caller runs (previously only methbat); methylation annotation now requires phasing and `--methylation_regions`
 - [#1362](https://github.com/genomic-medicine-sweden/nallo/pull/1362) - Removed `--buffer_size` from the defaults of `--extra_vep_options_snv`, `--extra_vep_options_snv_mito` and `--extra_vep_options_sv`; it is now set with `--vep_buffer_size_snv` and `--vep_buffer_size_sv`
+- [#1369](https://github.com/genomic-medicine-sweden/nallo/pull/1084) - Updated nf-core modules for `csvtk` to v0.39.0
 
 ### Removed
 
@@ -38,9 +39,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Module updates
 
-| Tool       | Old version | New version |
-| ---------- | ----------- | ----------- |
-| modkit/dmr |             | 0.6.4       |
+| Tool          | Old version | New version |
+| ------------- | ----------- | ----------- |
+| modkit/dmr    |             | 0.6.4       |
+| csvtk/concat  | 0.37.0      | 0.39.0      |
+| csvtk/join    | 0.37.0      | 0.39.0      |
+| csvtk/mutate2 | 0.37.0      | 0.39.0      |
+| csvtk/sort    | 0.37.0      | 0.39.0      |
 
 ## 0.13.0 - [2026-11-24]
 

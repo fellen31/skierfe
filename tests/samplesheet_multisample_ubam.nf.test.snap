@@ -75,16 +75,16 @@
                     "gawk": "5.3.1"
                 },
                 "CSVTK_CONCAT": {
-                    "csvtk": "0.37.0"
+                    "csvtk": "0.39.0"
                 },
                 "CSVTK_JOIN": {
-                    "csvtk": "0.37.0"
+                    "csvtk": "0.39.0"
                 },
                 "CSVTK_MUTATE2": {
-                    "csvtk": "0.37.0"
+                    "csvtk": "0.39.0"
                 },
                 "CSVTK_SORT": {
-                    "csvtk": "0.37.0"
+                    "csvtk": "0.39.0"
                 },
                 "CUSTOM_ADDMOSTSEVERECONSEQUENCE": {
                     "addmostsevereconsequence": "1.2.0",
@@ -1365,10 +1365,10 @@
                 
             ]
         ],
-        "timestamp": "2026-12-01T10:07:46.564976027",
+        "timestamp": "2026-12-09T08:31:52.23254161",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.4"
+            "nextflow": "26.10.3"
         }
     },
     "samplesheet_multisample_ubam": {
@@ -1450,16 +1450,16 @@
                     "gawk": "5.3.1"
                 },
                 "CSVTK_CONCAT": {
-                    "csvtk": "0.37.0"
+                    "csvtk": "0.39.0"
                 },
                 "CSVTK_JOIN": {
-                    "csvtk": "0.37.0"
+                    "csvtk": "0.39.0"
                 },
                 "CSVTK_MUTATE2": {
-                    "csvtk": "0.37.0"
+                    "csvtk": "0.39.0"
                 },
                 "CSVTK_SORT": {
-                    "csvtk": "0.37.0"
+                    "csvtk": "0.39.0"
                 },
                 "CUSTOM_ADDMOSTSEVERECONSEQUENCE": {
                     "addmostsevereconsequence": "1.2.0",
@@ -2773,10 +2773,10 @@
                 
             ]
         ],
-        "timestamp": "2026-12-01T10:11:36.841903184",
+        "timestamp": "2026-12-08T23:29:21.473939726",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.4"
+            "nextflow": "26.10.3"
         }
     }
 }

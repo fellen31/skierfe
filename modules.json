@@ -112,22 +112,22 @@
                     },
                     "csvtk/concat": {
                         "branch": "master",
-                        "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+                        "git_sha": "fe899fd3bc7bd079c76a1e2433b67f8ed89e4a5d",
                         "installed_by": ["modules"]
                     },
                     "csvtk/join": {
                         "branch": "master",
-                        "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+                        "git_sha": "fe899fd3bc7bd079c76a1e2433b67f8ed89e4a5d",
                         "installed_by": ["modules"]
                     },
                     "csvtk/mutate2": {
                         "branch": "master",
-                        "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+                        "git_sha": "fe899fd3bc7bd079c76a1e2433b67f8ed89e4a5d",
                         "installed_by": ["modules"]
                     },
                     "csvtk/sort": {
                         "branch": "master",
-                        "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+                        "git_sha": "fe899fd3bc7bd079c76a1e2433b67f8ed89e4a5d",
                         "installed_by": ["modules"]
                     },
                     "custom/addmostsevereconsequence": {

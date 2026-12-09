@@ -78,16 +78,16 @@
                     "gawk": "5.3.1"
                 },
                 "CSVTK_CONCAT": {
-                    "csvtk": "0.37.0"
+                    "csvtk": "0.39.0"
                 },
                 "CSVTK_JOIN": {
-                    "csvtk": "0.37.0"
+                    "csvtk": "0.39.0"
                 },
                 "CSVTK_MUTATE2": {
-                    "csvtk": "0.37.0"
+                    "csvtk": "0.39.0"
                 },
                 "CSVTK_SORT": {
-                    "csvtk": "0.37.0"
+                    "csvtk": "0.39.0"
                 },
                 "CUSTOM_ADDMOSTSEVERECONSEQUENCE": {
                     "addmostsevereconsequence": "1.2.0",
@@ -1215,7 +1215,7 @@
                 ]
             ],
             [
-
+                
             ],
             [
                 [
@@ -1296,13 +1296,13 @@
                 ]
             ],
             [
-
+                
             ]
         ],
-        "timestamp": "2026-11-17T14:41:45.513251123",
+        "timestamp": "2026-12-08T23:01:28.431555823",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.4"
+            "nextflow": "26.10.3"
         }
     }
 }
