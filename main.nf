@@ -80,7 +80,7 @@ workflow GENOMICMEDICINESWEDEN_NALLO {
     ch_variant_consequences_svs
     ch_vcfexpress_prelude
     ch_vep_cache_unprocessed
-    ch_vep_plugin_files
+    ch_vep_files
     val_alignment_processes
     val_assembly_aligner
     val_bigwig_modcodes
@@ -203,7 +203,7 @@ workflow GENOMICMEDICINESWEDEN_NALLO {
         ch_variant_consequences_svs,
         ch_vcfexpress_prelude,
         ch_vep_cache_unprocessed,
-        ch_vep_plugin_files,
+        ch_vep_files,
         val_alignment_processes,
         val_assembly_aligner,
         val_bigwig_modcodes,
@@ -483,7 +483,7 @@ workflow {
         params.variant_consequences_snvs,
         params.variant_consequences_svs,
         params.vep_cache,
-        params.vep_plugin_files,
+        params.vep_files,
         params.version,
     )
 
@@ -541,7 +541,7 @@ workflow {
         createReferenceChannelFromPath(params.variant_consequences_svs),
         file("${projectDir}/assets/vcf_express_found_in_prelude.lua"),
         createReferenceChannelFromPath(params.vep_cache, channel.value([[], []])),
-        createReferenceChannelFromSamplesheet(params.vep_plugin_files, 'assets/schema_vep_plugin_files.json', channel.value([])),
+        createReferenceChannelFromSamplesheet(params.vep_files, 'assets/schema_vep_files.json', channel.value([])),
         params.alignment_processes,
         params.assembly_aligner,
         params.bigwig_modcodes,

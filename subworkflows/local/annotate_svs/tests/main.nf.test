@@ -71,6 +71,7 @@ nextflow_workflow {
                 input[5] = channel.of([
                     file(params.pipelines_testdata_base_path + 'reference/vep_plugin_files.csv', checkIfExists: true)
                 ])
+                input[6] = channel.value("")
                 """
             }
         }
@@ -109,6 +110,7 @@ nextflow_workflow {
                 input[5] = channel.of([
                     file(params.pipelines_testdata_base_path + 'reference/vep_plugin_files.csv', checkIfExists: true)
                 ])
+                input[6] = channel.value("")
                 """
             }
         }
@@ -150,6 +152,7 @@ nextflow_workflow {
                 input[5] = channel.of([
                     file(params.pipelines_testdata_base_path + 'reference/vep_plugin_files.csv', checkIfExists: true)
                 ])
+                input[6] = channel.value("")
                 """
             }
         }
@@ -184,6 +187,7 @@ nextflow_workflow {
                 input[5] = channel.of([
                     file(params.pipelines_testdata_base_path + 'reference/vep_plugin_files.csv', checkIfExists: true)
                 ])
+                input[6] = channel.value("")
                 """
             }
         }

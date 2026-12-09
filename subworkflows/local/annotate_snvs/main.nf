@@ -19,6 +19,8 @@ workflow ANNOTATE_SNVS {
     ch_cadd_resources        // channel:  [optional] [ val(meta), path(annotation) ]
     ch_cadd_prescored_indels // channel:  [optional] [ val(meta), path(prescored) ]
     pre_vep_filter           //    bool: [mandatory] should filtering be done before annotating with CADD and VEP
+    ch_vep_options_snv       // channel: [mandatory] val(options) VEP options from the --vep_files samplesheet for nuclear SNVs
+    ch_vep_options_snv_mito  // channel: [mandatory] val(options) VEP options from the --vep_files samplesheet for mitochondrial SNVs
 
     main:
     // Annotate with chosen databases
@@ -64,7 +66,13 @@ workflow ANNOTATE_SNVS {
         )
     }
 
-    ch_vep_in = (annotate_cadd ? ANNOTATE_CADD.out.vcf : pre_vep_filter ? BCFTOOLS_VIEW.out.vcf : annotate_echtvar ? ECHTVAR_ANNO.out.vcf : ch_vcf).map { meta, vcf -> [meta, vcf, []] }
+    // VEP options are passed through meta to ext.args, and removed from meta after annotation
+    ch_vep_in = (annotate_cadd ? ANNOTATE_CADD.out.vcf : pre_vep_filter ? BCFTOOLS_VIEW.out.vcf : annotate_echtvar ? ECHTVAR_ANNO.out.vcf : ch_vcf)
+        .combine(ch_vep_options_snv)
+        .combine(ch_vep_options_snv_mito)
+        .map { meta, vcf, options_snv, options_snv_mito ->
+            [meta + [vep_options: meta.genome == 'mitochondrial' ? options_snv_mito : options_snv], vcf, []]
+        }
 
     // Always annotate with VEP
     ENSEMBLVEP_SNV(
@@ -79,8 +87,8 @@ workflow ANNOTATE_SNVS {
     )
 
     emit:
-    vep_annotated_vcf     = ENSEMBLVEP_SNV.out.vcf
-    vep_annotated_tbi     = ENSEMBLVEP_SNV.out.tbi
+    vep_annotated_vcf     = ENSEMBLVEP_SNV.out.vcf.map { meta, vcf -> [meta.findAll { key, _value -> key != 'vep_options' }, vcf] } // channel: [ val(meta), path(vcf) ]
+    vep_annotated_tbi     = ENSEMBLVEP_SNV.out.tbi.map { meta, tbi -> [meta.findAll { key, _value -> key != 'vep_options' }, tbi] } // channel: [ val(meta), path(tbi) ]
     echtvar_annotated_vcf = annotate_echtvar ? HTSLIB_BGZIPTABIX.out.output : channel.empty()
     echtvar_annotated_tbi = annotate_echtvar ? HTSLIB_BGZIPTABIX.out.index : channel.empty()
 }

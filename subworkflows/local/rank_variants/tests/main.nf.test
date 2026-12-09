@@ -50,6 +50,8 @@ nextflow_workflow {
                 input[10] = null
                 input[11] = null
                 input[12] = false
+                input[13] = channel.value("")
+                input[14] = channel.value("")
                 """
             }
         }

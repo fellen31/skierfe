@@ -1,0 +1,49 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://raw.githubusercontent.com/genomic-medicine-sweden/nallo/master/assets/schema_vep_files.json",
+    "title": "genomic-medicine-sweden/nallo pipeline - params.vep_files schema",
+    "description": "Schema for the file provided with params.vep_files",
+    "type": "array",
+    "items": {
+        "type": "object",
+        "properties": {
+            "file": {
+                "format": "file-path",
+                "type": "string",
+                "pattern": "^\\S+",
+                "exists": true,
+                "errorMessage": "Vep plugin file must be a path and exist."
+            },
+            "type": {
+                "type": "string",
+                "enum": ["plugin", "custom"],
+                "errorMessage": "type must be either plugin or custom.",
+                "description": "Whether options is added to VEP with --plugin or --custom"
+            },
+            "options": {
+                "type": "string",
+                "description": "What follows --plugin or --custom, e.g. 'pLI,pLI_values.txt' or 'clinvar.vcf.gz,CLINVAR,vcf,exact,0,CLNSIG'"
+            },
+            "snv": {
+                "type": "boolean",
+                "default": false,
+                "description": "Add the option when annotating nuclear SNVs"
+            },
+            "snv_mito": {
+                "type": "boolean",
+                "default": false,
+                "description": "Add the option when annotating mitochondrial SNVs"
+            },
+            "sv": {
+                "type": "boolean",
+                "default": false,
+                "description": "Add the option when annotating SVs"
+            }
+        },
+        "required": ["file"],
+        "dependentRequired": {
+            "type": ["options"],
+            "options": ["type"]
+        }
+    }
+}

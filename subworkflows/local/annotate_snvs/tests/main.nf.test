@@ -66,6 +66,8 @@ nextflow_workflow {
                 input[10] = null
                 input[11] = null
                 input[12] = false
+                input[13] = channel.value('--plugin SpliceAI,snv=spliceai_21_scores_raw_snv_-v1.3-.vcf.gz,indel=spliceai_21_scores_raw_snv_-v1.3-.vcf.gz')
+                input[14] = channel.value("")
                 """
             }
         }
@@ -112,6 +114,8 @@ nextflow_workflow {
                 input[10] = null
                 input[11] = null
                 input[12] = true
+                input[13] = channel.value('--plugin SpliceAI,snv=spliceai_21_scores_raw_snv_-v1.3-.vcf.gz,indel=spliceai_21_scores_raw_snv_-v1.3-.vcf.gz')
+                input[14] = channel.value("")
                 """
             }
         }
@@ -155,6 +159,8 @@ nextflow_workflow {
                 input[10] = null
                 input[11] = null
                 input[12] = false
+                input[13] = channel.value('--plugin SpliceAI,snv=spliceai_21_scores_raw_snv_-v1.3-.vcf.gz,indel=spliceai_21_scores_raw_snv_-v1.3-.vcf.gz')
+                input[14] = channel.value("")
                 """
             }
         }
@@ -197,6 +203,8 @@ nextflow_workflow {
                 input[10] = null
                 input[11] = null
                 input[12] = true
+                input[13] = channel.value('--plugin SpliceAI,snv=spliceai_21_scores_raw_snv_-v1.3-.vcf.gz,indel=spliceai_21_scores_raw_snv_-v1.3-.vcf.gz')
+                input[14] = channel.value("")
                 """
             }
         }
@@ -245,6 +253,8 @@ nextflow_workflow {
                 input[10] = null
                 input[11] = null
                 input[12] = false
+                input[13] = channel.value("")
+                input[14] = channel.value("")
                 """
             }
         }
@@ -295,6 +305,8 @@ nextflow_workflow {
                 input[10] = null
                 input[11] = null
                 input[12] = false
+                input[13] = channel.value("")
+                input[14] = channel.value("")
                 """
             }
         }
@@ -339,6 +351,8 @@ nextflow_workflow {
                 input[10] = null
                 input[11] = null
                 input[12] = false
+                input[13] = channel.value("")
+                input[14] = channel.value("")
                 """
             }
         }
@@ -391,6 +405,8 @@ nextflow_workflow {
                     file("$projectDir/docs/", checkIfExists: true)
                 ])
                 input[12] = false
+                input[13] = channel.value("")
+                input[14] = channel.value("")
                 """
             }
         }

@@ -94,7 +94,7 @@ workflow PIPELINE_INITIALISATION {
     val_variant_consequences_snvs
     val_variant_consequences_svs
     val_vep_cache
-    val_vep_plugin_files
+    val_vep_files
     version                           // boolean: Display version and exit
 
     main:
@@ -220,9 +220,9 @@ workflow PIPELINE_INITIALISATION {
         assembly: ["fasta"],
         sambamba_depth: ["sambamba_regions"],
         snv_calling: ["fasta", "par_regions"],
-        snv_annotation: ["vep_cache", "vep_plugin_files", "variant_consequences_snvs"],
+        snv_annotation: ["vep_cache", "vep_files", "variant_consequences_snvs"],
         sv_calling: ["fasta"],
-        sv_annotation: ["svdb_sv_databases", "vep_cache", "vep_plugin_files", "variant_consequences_svs"],
+        sv_annotation: ["svdb_sv_databases", "vep_cache", "vep_files", "variant_consequences_svs"],
         rank_variants: ["genmod_reduced_penetrance", "genmod_score_config_snvs", "genmod_score_config_svs"],
         repeat_calling: ["str_bed"],
         repeat_annotation: ["stranger_repeat_catalog"],
@@ -273,7 +273,7 @@ workflow PIPELINE_INITIALISATION {
         genmod_score_config_svs: val_genmod_score_config_svs,
         variant_consequences_snvs: val_variant_consequences_snvs,
         variant_consequences_svs: val_variant_consequences_svs,
-        vep_plugin_files: val_vep_plugin_files,
+        vep_files: val_vep_files,
         gens_baf_positions: val_gens_baf_positions,
         gens_panel_of_normals_female: val_gens_panel_of_normals_female,
         gens_panel_of_normals_male: val_gens_panel_of_normals_male,

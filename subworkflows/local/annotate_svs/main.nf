@@ -9,6 +9,7 @@ workflow ANNOTATE_SVS {
     ch_vep_cache          // channel: [mandatory] [ val(meta), path(cache) ]
     val_vep_cache_version // string: [mandatory] default: 116
     ch_vep_extra_files    // channel: [mandatory] [ path(files) ]
+    ch_vep_options_sv     // channel: [mandatory] val(options) VEP options from the --vep_files samplesheet for SVs
 
     main:
     ch_svdb_in = ch_sv_dbs.multiMap { filename, in_freq_info_key, in_allele_count_info_key, out_freq_info_key, out_allele_count_info_key ->
@@ -31,7 +32,8 @@ workflow ANNOTATE_SVS {
     )
 
     ENSEMBLVEP_SV(
-        SVDB_QUERY.out.vcf.map { meta, vcf -> [meta, vcf, []] },
+        // VEP options are passed through meta to ext.args, and removed from meta after annotation
+        SVDB_QUERY.out.vcf.combine(ch_vep_options_sv).map { meta, vcf, options -> [meta + [vep_options: options], vcf, []] },
         "GRCh38",
         "homo_sapiens",
         val_vep_cache_version,
@@ -42,6 +44,6 @@ workflow ANNOTATE_SVS {
     )
 
     emit:
-    vcf = ENSEMBLVEP_SV.out.vcf // channel: [ val(meta), path(vcf) ]
-    tbi = ENSEMBLVEP_SV.out.tbi // channel: [ val(meta), path(tbi) ]
+    vcf = ENSEMBLVEP_SV.out.vcf.map { meta, vcf -> [meta.findAll { key, _value -> key != 'vep_options' }, vcf] } // channel: [ val(meta), path(vcf) ]
+    tbi = ENSEMBLVEP_SV.out.tbi.map { meta, tbi -> [meta.findAll { key, _value -> key != 'vep_options' }, tbi] } // channel: [ val(meta), path(tbi) ]
 }

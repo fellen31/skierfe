@@ -917,12 +917,12 @@
                     "minimum": 1,
                     "description": "The number of variants VEP reads into memory at once (`--buffer_size`) when annotating SVs"
                 },
-                "vep_plugin_files": {
+                "vep_files": {
                     "type": "string",
                     "mimetype": "text/csv",
                     "pattern": "^\\S+\\.(csv|tsv|json|ya?ml)$",
-                    "description": "Path to a CSV/TSV/JSON/YAML file with vep_files as header, and then paths to vep plugin files. Paths to pLI_values.txt and LoFtool_scores.txt are required for SNV annotation; only pLI_values.txt is required for SV annotation.",
-                    "schema": "assets/vep_plugin_files_schema.json"
+                    "description": "Path to a CSV/TSV/JSON/YAML file with the columns file, type, options, snv, snv_mito and sv. file is a path to a VEP plugin or custom annotation file. type (plugin or custom) and options are added to the VEP command as `--<type> <options>`, e.g. `--plugin pLI,pLI_values.txt`, when annotating the variant types set to true in snv, snv_mito and sv. The pLI plugin is required for SNV and SV annotation, and LoFtool for SNV annotation.",
+                    "schema": "assets/vep_files_schema.json"
                 },
                 "force_sawfish_joint_call_single_samples": {
                     "type": "boolean",
@@ -998,17 +998,17 @@
                 "extra_vep_options_snv": {
                     "type": "string",
                     "default": "--appris --biotype --canonical --ccds --domains --exclude_predicted --force_overwrite --hgvs --humdiv --no_progress --numbers --polyphen p --protein --regulatory --sift p --symbol --tsl --uniprot --no_stats",
-                    "description": "Options appended to the VEP core command for nuclear SNV annotation. The default enables standard enrichment annotations. To add plugins such as CADD or SpliceAI, supply the default flags plus your additions. Plugin files must be included in `vep_plugin_files`."
+                    "description": "Options appended to the VEP core command for nuclear SNV annotation. The default enables standard enrichment annotations. To add plugins such as CADD or SpliceAI, supply the default flags plus your additions. Plugin files must be included in `vep_files`."
                 },
                 "extra_vep_options_snv_mito": {
                     "type": "string",
                     "default": "--appris --biotype --canonical --ccds --domains --exclude_predicted --force_overwrite --hgvs --no_progress --numbers --protein --regulatory --symbol --tsl --uniprot --no_stats",
-                    "description": "Options appended to the VEP core command for mitochondrial SNV annotation. Nuclear-specific flags (--sift, --polyphen, --humdiv) are excluded. To add MT-specific plugins such as gnomADMt, supply the default flags plus your additions. Plugin files must be included in `vep_plugin_files`."
+                    "description": "Options appended to the VEP core command for mitochondrial SNV annotation. Nuclear-specific flags (--sift, --polyphen, --humdiv) are excluded. To add MT-specific plugins such as gnomADMt, supply the default flags plus your additions. Plugin files must be included in `vep_files`."
                 },
                 "extra_vep_options_sv": {
                     "type": "string",
                     "default": "--appris --biotype --canonical --ccds --domains --exclude_predicted --force_overwrite --hgvs --no_progress --numbers --protein --regulatory --symbol --tsl --uniprot --no_stats",
-                    "description": "Options appended to the VEP core command for SV annotation. The default enables standard enrichment annotations. To add plugins, supply the default flags plus your additions. Plugin files must be included in `vep_plugin_files`."
+                    "description": "Options appended to the VEP core command for SV annotation. The default enables standard enrichment annotations. To add plugins, supply the default flags plus your additions. Plugin files must be included in `vep_files`."
                 },
                 "extra_yak_options": {
                     "type": "string",

@@ -20,7 +20,7 @@ nextflow_pipeline {
                 gens_panel_of_normals_female = null
                 gens_panel_of_normals_male   = null
                 vep_cache                    = null
-                vep_plugin_files             = null
+                vep_files                    = null
                 snv_calling_processes         = 1
                 // Skip steps irrelevant to QC
                 skip_genome_assembly         = true
