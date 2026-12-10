@@ -23,7 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#1329](https://github.com/genomic-medicine-sweden/nallo/pull/1329) - Changed `--skip_methylation_annotation` to default to `false` whenever a methylation caller runs (previously only methbat); methylation annotation now requires phasing and `--methylation_regions`
 - [#1362](https://github.com/genomic-medicine-sweden/nallo/pull/1362) - Removed `--buffer_size` from the defaults of `--extra_vep_options_snv`, `--extra_vep_options_snv_mito` and `--extra_vep_options_sv`; it is now set with `--vep_buffer_size_snv` and `--vep_buffer_size_sv`
 - [#1369](https://github.com/genomic-medicine-sweden/nallo/pull/1084) - Updated nf-core modules for `csvtk` to v0.39.0
-- [#XXXX](https://github.com/genomic-medicine-sweden/nallo/pull/XXXX) - VEP plugins and custom annotations are now set with the `type`, `options`, `snv`, `snv_mito` and `sv` columns in `--vep_files` instead of being hardcoded. `--vep_plugin_files` is renamed to `--vep_files`, since it holds both plugin and custom annotation files, and its `vep_files` column is renamed to `file`. The LoFtool and pLI plugins must now be added to `--vep_files` explicitly
+- [#1371](https://github.com/genomic-medicine-sweden/nallo/pull/1371) - VEP plugins and custom annotations are now set with the `type`, `options`, `snv`, `snv_mito` and `sv` columns in `--vep_files` instead of being hardcoded. `--vep_plugin_files` is renamed to `--vep_files`, since it holds both plugin and custom annotation files, and its `vep_files` column is renamed to `file`. The LoFtool and pLI plugins must now be added to `--vep_files` explicitly
 
 ### Removed
 

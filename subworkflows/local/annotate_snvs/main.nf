@@ -87,8 +87,8 @@ workflow ANNOTATE_SNVS {
     )
 
     emit:
-    vep_annotated_vcf     = ENSEMBLVEP_SNV.out.vcf.map { meta, vcf -> [meta.findAll { key, _value -> key != 'vep_options' }, vcf] } // channel: [ val(meta), path(vcf) ]
-    vep_annotated_tbi     = ENSEMBLVEP_SNV.out.tbi.map { meta, tbi -> [meta.findAll { key, _value -> key != 'vep_options' }, tbi] } // channel: [ val(meta), path(tbi) ]
+    vep_annotated_vcf     = ENSEMBLVEP_SNV.out.vcf.map { meta, vcf -> [meta - meta.subMap('vep_options'), vcf] } // channel: [ val(meta), path(vcf) ]
+    vep_annotated_tbi     = ENSEMBLVEP_SNV.out.tbi.map { meta, tbi -> [meta - meta.subMap('vep_options'), tbi] } // channel: [ val(meta), path(tbi) ]
     echtvar_annotated_vcf = annotate_echtvar ? HTSLIB_BGZIPTABIX.out.output : channel.empty()
     echtvar_annotated_tbi = annotate_echtvar ? HTSLIB_BGZIPTABIX.out.index : channel.empty()
 }

@@ -44,6 +44,6 @@ workflow ANNOTATE_SVS {
     )
 
     emit:
-    vcf = ENSEMBLVEP_SV.out.vcf.map { meta, vcf -> [meta.findAll { key, _value -> key != 'vep_options' }, vcf] } // channel: [ val(meta), path(vcf) ]
-    tbi = ENSEMBLVEP_SV.out.tbi.map { meta, tbi -> [meta.findAll { key, _value -> key != 'vep_options' }, tbi] } // channel: [ val(meta), path(tbi) ]
+    vcf = ENSEMBLVEP_SV.out.vcf.map { meta, vcf -> [meta - meta.subMap('vep_options'), vcf] } // channel: [ val(meta), path(vcf) ]
+    tbi = ENSEMBLVEP_SV.out.tbi.map { meta, tbi -> [meta - meta.subMap('vep_options'), tbi] } // channel: [ val(meta), path(tbi) ]
 }

@@ -922,7 +922,7 @@
                     "mimetype": "text/csv",
                     "pattern": "^\\S+\\.(csv|tsv|json|ya?ml)$",
                     "description": "Path to a CSV/TSV/JSON/YAML file with the columns file, type, options, snv, snv_mito and sv. file is a path to a VEP plugin or custom annotation file. type (plugin or custom) and options are added to the VEP command as `--<type> <options>`, e.g. `--plugin pLI,pLI_values.txt`, when annotating the variant types set to true in snv, snv_mito and sv. The pLI plugin is required for SNV and SV annotation, and LoFtool for SNV annotation.",
-                    "schema": "assets/vep_files_schema.json"
+                    "schema": "assets/schema_vep_files.json"
                 },
                 "force_sawfish_joint_call_single_samples": {
                     "type": "boolean",
