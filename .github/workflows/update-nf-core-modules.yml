@@ -1,0 +1,98 @@
+name: Update nf-core modules
+# Weekly: find outdated nf-core modules/subworkflows and open one PR per tool with the
+# update, regenerated container configs and regenerated snapshots of the related tests.
+# The per-tool work is done in update-nf-core-tool.yml.
+
+on:
+  schedule:
+    - cron: "0 6 * * 1" # Mondays 06:00 UTC
+  workflow_dispatch:
+    inputs:
+      max_prs:
+        description: "Maximum number of tool PRs to open in this run"
+        type: number
+        default: 10
+      only_tool:
+        description: "Only update this tool group (e.g. csvtk, or swf-<subworkflow>)"
+        type: string
+        default: ""
+      base:
+        description: "Branch to update and open the PRs against"
+        type: string
+        default: "dev"
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  find-outdated:
+    # Scheduled runs only in the main repository; forks can still run it manually
+    if: github.event_name == 'workflow_dispatch' || github.repository == 'genomic-medicine-sweden/nallo'
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.find.outputs.matrix }}
+      stale: ${{ steps.find.outputs.stale }}
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
+        with:
+          ref: ${{ inputs.base || 'dev' }}
+
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6
+        with:
+          python-version: "3.14"
+
+      - name: Find outdated components
+        id: find
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MAX_PRS: ${{ inputs.max_prs || 10 }}
+          ONLY_TOOL: ${{ inputs.only_tool }}
+          BASE: ${{ inputs.base || 'dev' }}
+        run: |
+          python .github/scripts/find_outdated_modules.py \
+            --base "$BASE" \
+            --max-prs "$MAX_PRS" \
+            --only-tool "$ONLY_TOOL"
+
+  update:
+    needs: find-outdated
+    if: needs.find-outdated.outputs.matrix != '' && needs.find-outdated.outputs.matrix != '[]'
+    name: ${{ matrix.group.group }}
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        group: ${{ fromJson(needs.find-outdated.outputs.matrix) }}
+    uses: ./.github/workflows/update-nf-core-tool.yml
+    with:
+      group: ${{ toJson(matrix.group) }}
+      base: ${{ inputs.base || 'dev' }}
+    secrets: inherit
+
+  # Bot-only PRs for tools that are no longer outdated, e.g. because they were updated by hand
+  close-stale:
+    needs: find-outdated
+    if: needs.find-outdated.outputs.stale != '' && needs.find-outdated.outputs.stale != '[]'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Generate GitHub App token
+        id: app-token
+        uses: actions/create-github-app-token@d72941d797fd3113feb6b93fd0dec494b13a2547 # v1.12.0
+        with:
+          app-id: ${{ secrets.NF_GUIDELINES_APP_ID }}
+          private-key: ${{ secrets.NF_GUIDELINES_APP_PRIVATE_KEY }}
+
+      - name: Close stale PRs
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          STALE: ${{ needs.find-outdated.outputs.stale }}
+        run: |
+          for pr in $(jq -r '.[]' <<< "$STALE"); do
+            gh pr close "$pr" --repo "$GITHUB_REPOSITORY" --delete-branch \
+              --comment "Closing: these components are no longer outdated on the base branch."
+          done
